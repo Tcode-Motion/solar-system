@@ -21,7 +21,7 @@
 
 <div align="center">
 
-[![Live Demo](https://img.shields.io/badge/🚀%20Live%20Demo-View%20Now-4a90d9?style=for-the-badge)](https://tanmoy44717.github.io/solar-system/)
+[![Live Demo](https://img.shields.io/badge/🚀%20Live%20Demo-View%20Now-4a90d9?style=for-the-badge)](https://tcode-motion.github.io/solar-system/)
 [![Star](https://img.shields.io/github/stars/Tcode-Motion/solar-system?style=for-the-badge&color=yellow)](https://github.com/Tcode-Motion/solar-system/stargazers)
 [![Forks](https://img.shields.io/github/forks/Tcode-Motion/solar-system?style=for-the-badge&color=blue)](https://github.com/Tcode-Motion/solar-system/forks)
 
@@ -100,7 +100,10 @@ A **high-fidelity, interactive 3D simulation** of our solar system built using *
 
 ## 🚀 How to Run Locally
 
-### Option 1 — Clone & Open
+The simulation uses ES modules and camera access for hand tracking, so it
+must be served over http. Opening the files directly (file://) will not work.
+
+### Option 1 - Clone and serve
 ```bash
 # 1. Clone the repository
 git clone https://github.com/Tcode-Motion/solar-system.git
@@ -108,18 +111,24 @@ git clone https://github.com/Tcode-Motion/solar-system.git
 # 2. Navigate into the project
 cd solar-system
 
-# 3. Open index.html in your browser
-open index.html
+# 3. Start a local server
+python -m http.server 8000
+
+# 4. Open http://localhost:8000 in your browser
 ```
 
-### Option 2 — Live Server (Recommended)
+### Option 2 - Live Server (Recommended)
 ```bash
-# If you have VS Code, install Live Server extension
-# Right-click index.html → Open with Live Server
+# If you have VS Code, install the Live Server extension
+# Right-click index.html and choose Open with Live Server
 ```
 
-### Option 3 — View Live Demo
-🔗 **[https://tcode-motion.github.io/solar-system//](https://tcode-motion.github.io/solar-system/)**
+### Option 3 - View Live Demo
+🔗 **[https://tcode-motion.github.io/solar-system/](https://tcode-motion.github.io/solar-system/)**
+
+The home page is a portal with two cards. V1 and V2 currently run the same
+simulation code and textures, so either card opens the same experience.
+Allow camera access if you want the hand controls.
 
 ---
 
@@ -127,22 +136,37 @@ open index.html
 
 ```
 solar-system/
-├── v1/                  # Version 1 of the simulation
-├── v2/                  # Version 2 — improved & updated
-├── index.html           # Main entry point
-├── sw.js                # Service worker
+├── v1/                  # Simulation: index.html, main.js, src/, textures/
+├── v2/                  # Same simulation code and textures as v1 today
+├── index.html           # Portal page linking to v1 and v2
+├── sw.js                # Service worker (see note below)
 └── README.md
 ```
+
+> Note: sw.js is not active yet. The v1 and v2 pages register ./sw.js from
+> inside their own folders, where the file does not exist, so registration
+> fails silently in the console. Offline caching is planned, not live.
 
 ---
 
 ## 🎮 Controls
 
+### Hand controls (camera, MediaPipe Hands)
+
+| ✋ Action | ⚙️ Result |
+|:---:|:---|
+| **Right hand move** | Rotate the camera |
+| **Point** | Hover a planet |
+| **Fist** | Go to the hovered planet |
+| **Left hand pinch + move up/down** | Zoom in and out |
+
+### Mouse controls
+
 | 🖱️ Action | ⚙️ Result |
 |:---:|:---|
-| **Left Click + Drag** | Orbit / rotate around the solar system |
+| **Click + Drag** | Orbit / rotate around the solar system |
 | **Scroll Wheel** | Zoom in and out |
-| **Right Click + Drag** | Pan the camera |
+| **Double Click** | Select / focus |
 
 ---
 
